@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["ruby"]
    :extensions {"ruby" ["rb" "rake" "gemspec"]}
-   :lsp {"ruby" {:markers ["Gemfile" "*.gemspec"] :single-file true}}
    :toolchain {:id "ruby.bundler"
                :language "ruby"
                :detect ["Gemfile"]

@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "ruby" "treesitter")
-(semantic/register-provider "ruby" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -19,9 +17,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "ruby"
-  {:command "rubocop" :args @["--auto-correct" "--stdin" "dummy.rb"]})
 
 # ── Test detection (Minitest / RSpec) & run-gutter ───────────────────────────
 
@@ -99,7 +94,7 @@
 
 (command/define "ruby-doctor"
   (fn [&]
-    (def tools ["ruby" "bundle" "rake" "rspec" "solargraph" "ruby-lsp" "rubocop" "rdbg"])
+    (def tools ["ruby" "bundle" "rake" "rspec" "ruby-lsp" "rdbg"])
     (def parts @[])
     (each t tools
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
@@ -116,3 +111,5 @@
 # ── Frameworks ───────────────────────────────────────────────────────────────
 
 (framework/register {:id "rails" :name "Ruby on Rails" :kind "backend" :files ["config/routes.rb"] :dep-file "Gemfile" :dep-keys ["rails"]})
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
